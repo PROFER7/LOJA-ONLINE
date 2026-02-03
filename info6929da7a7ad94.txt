@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Minha Loja Online</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f4f4;
+    }
+
+    header {
+      background: #111;
+      color: #fff;
+      padding: 15px;
+      text-align: center;
+    }
+
+    header button {
+      background: #28a745;
+      color: #fff;
+      border: none;
+      padding: 10px 15px;
+      margin-top: 10px;
+      cursor: pointer;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    header button:hover {
+      background: #218838;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .produto {
+      background: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .produto img {
+      width: 100%;
+      max-height: 150px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .produto button {
+      background: #007bff;
+      color: #fff;
+      border: none;
+      padding: 10px;
+      margin-top: 10px;
+      cursor: pointer;
+      border-radius: 5px;
+      width: 100%;
+    }
+
+    .produto button:hover {
+      background: #0056b3;
+    }
+
+    #pix {
+      display: none;
+      background: #fff;
+      margin: 20px;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🛒 Minha Loja Online</h1>
+  <p>Total: <span id="total">R$ 0,00</span></p>
+  <button onclick="mostrarPix()">Pagar com PIX</button>
+</header>
+
+<div class="container">
+  <div class="produto">
+    <img src="https://via.placeholder.com/300x200" alt="">
+    <h3>Produto 1</h3>
+    <p>R$ 50,00</p>
+    <button onclick="add(50)">Adicionar ao carrinho</button>
+  </div>
+
+  <div class="produto">
+    <img src="https://via.placeholder.com/300x200" alt="">
+    <h3>Produto 2</h3>
+    <p>R$ 80,00</p>
+    <button onclick="add(80)">Adicionar ao carrinho</button>
+  </div>
+
+  <div class="produto">
+    <img src="https://via.placeholder.com/300x200" alt="">
+    <h3>Produto 3</h3>
+    <p>R$ 120,00</p>
+    <button onclick="add(120)">Adicionar ao carrinho</button>
+  </div>
+</div>
+
+<div id="pix">
+  <h2>💸 Pagamento via PIX</h2>
+  <p><strong>Valor:</strong> <span id="valorPix"></span></p>
+
+  <!-- TROQUE A IMAGEM PELO SEU QR CODE REAL -->
+  <img src="https://via.placeholder.com/250" alt="QR Code PIX">
+
+  <p>Chave PIX:</p>
+  <strong>seupix@email.com</strong>
+
+  <p style="margin-top:10px;">
+    Após pagar, envie o comprovante.
+  </p>
+</div>
+
+<script>
+  let total = 0;
+
+  function add(valor) {
+    total += valor;
+    document.getElementById("total").innerText =
+      total.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+  }
+
+  function mostrarPix() {
+    if (total === 0) {
+      alert("Adicione produtos ao carrinho!");
+      return;
+    }
+
+    document.getElementById("pix").style.display = "block";
+    document.getElementById("valorPix").innerText =
+      total.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+  }
+</script>
+
+</body>
+</html>
+
